@@ -1,0 +1,199 @@
+  
+<title>Class 05 - Mouse Skills</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef7ff;
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #0a4d68;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #0a9396;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #007f5f;
+}
+
+canvas {
+  border: 2px solid #0a9396;
+  background: white;
+}
+
+.center {
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🖱️ Class 05: Mouse Skills</h1>
+
+<div class="card">
+<h3>📘 Concept</h3>
+<p>A mouse is used to control the cursor. It helps us click, drag, select and interact with the computer.</p>
+
+<h3>🔊 Listen Explanation</h3>
+<button onclick="playEnglish()">🇬🇧 English</button>
+<button onclick="playBangla()">🇧🇩 Bangla</button>
+<button onclick="stopAudio()">⛔ Stop</button>
+
+<audio id="englishAudio" src="english.mp3"></audio>
+<audio id="banglaAudio" src="bangla.mp3"></audio>
+</div>
+
+<div class="card center">
+<h3>🎤 Voice Instruction</h3>
+<button onclick="speak('Draw a circle using your mouse')">▶ Tell Task</button>
+<button onclick="speak('Start drawing now')">▶ Start Drawing</button>
+</div>
+
+<div class="card">
+<h3>🎨 Drawing Task</h3>
+<p id="taskText"><b>Task:</b> Draw a circle</p>
+
+<div class="center">
+<canvas id="canvas" width="500" height="300"></canvas><br>
+<button onclick="clearCanvas()">Clear</button>
+<p id="drawingFeedback"></p>
+</div>
+</div>
+
+<div class="card">
+<h3>⚡ Live Mouse Performance Challenge</h3>
+<p>Click inside the box as fast as possible!</p>
+
+<div id="clickArea" style="width:100%;height:150px;background:#d0f4de;text-align:center;line-height:150px;cursor:pointer;">
+Click Here
+</div>
+
+<p id="clickScore">Clicks: 0</p>
+</div>
+
+<div class="card center">
+<button onclick="nextLevel()">➡ Next Level</button>
+</div>
+
+</div>
+
+<script>
+// ================= VOICE =================
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'en-US';
+  window.speechSynthesis.speak(speech);
+}
+
+function playEnglish() {
+  document.getElementById("englishAudio").play();
+}
+
+function playBangla() {
+  document.getElementById("banglaAudio").play();
+}
+
+function stopAudio() {
+  document.getElementById("englishAudio").pause();
+  document.getElementById("banglaAudio").pause();
+}
+
+// ================= DRAWING =================
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+let strokes = 0;
+
+canvas.addEventListener("mousedown", () => {
+  drawing = true;
+  strokes++;
+  ctx.beginPath();
+});
+
+canvas.addEventListener("mouseup", () => {
+  drawing = false;
+  evaluateDrawing();
+});
+
+canvas.addEventListener("mousemove", draw);
+
+function draw(e) {
+  if (!drawing) return;
+
+  ctx.lineWidth = 3;
+  ctx.lineCap = "round";
+
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+}
+
+// Clear canvas
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  strokes = 0;
+  document.getElementById("drawingFeedback").innerText = "";
+}
+
+// Auto evaluation
+function evaluateDrawing() {
+  let feedback = "";
+
+  if (strokes === 0) {
+    feedback = "❌ No drawing detected";
+  } else if (strokes < 3) {
+    feedback = "⚠️ Very minimal drawing";
+  } else if (strokes < 8) {
+    feedback = "✅ Good drawing";
+  } else {
+    feedback = "🌟 Excellent drawing";
+  }
+
+  document.getElementById("drawingFeedback").innerText =
+    "Strokes: " + strokes + " | " + feedback;
+}
+
+// ================= CLICK GAME =================
+let clicks = 0;
+const clickArea = document.getElementById("clickArea");
+
+clickArea.addEventListener("click", () => {
+  clicks++;
+  document.getElementById("clickScore").innerText = "Clicks: " + clicks;
+});
+
+// ================= NEXT =================
+function nextLevel() {
+  alert("🎉 Class 05 Complete!");
+}
+</script>
+
+ 

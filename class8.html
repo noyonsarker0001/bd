@@ -1,0 +1,218 @@
+  
+<title>Internet Safety</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    color: #202124;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.primary {
+    background: #1a73e8;
+    color: white;
+}
+
+.safe {
+    background: #34a853;
+    color: white;
+}
+
+.unsafe {
+    background: #ea4335;
+    color: white;
+}
+
+.scenario {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 style="text-align:center;">📘 Class 08: Internet Safety</h1>
+
+<!-- ================= CONCEPT ================= -->
+<div class="card">
+<h2>🛡️ Internet Safety Concept</h2>
+
+<img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png"
+style="width:120px; display:block; margin:auto;">
+
+<h3>Internet Safety কী?</h3>
+<p>Internet Safety মানে হলো Internet ব্যবহার করার সময় নিজের personal information, device এবং privacy কে নিরাপদ রাখা।</p>
+
+<p><b>সহজভাবে:</b> Internet ব্যবহার করার সময় এমন কাজ করা যাতে তুমি ঝুঁকিতে না পড়ো।</p>
+
+<button class="primary" onclick="speak('Internet Safety means keeping your personal information and device safe while using the internet')">
+🔊 Listen
+</button>
+
+<h3>কেন Internet Safety গুরুত্বপূর্ণ?</h3>
+<ul>
+<li>Unknown link এ click করলে virus আসতে পারে</li>
+<li>Fake website data চুরি করতে পারে</li>
+<li>Unknown person personal info চাইতে পারে</li>
+<li>Password leak হতে পারে</li>
+</ul>
+
+<h3>Safe vs Unsafe</h3>
+
+<table border="1" width="100%" cellpadding="10" style="border-collapse:collapse; text-align:center;">
+<tr style="background:#f1f1f1;">
+<th>Safe</th>
+<th>Unsafe</th>
+</tr>
+
+<tr>
+<td>Password share না করা</td>
+<td>Password share করা</td>
+</tr>
+
+<tr>
+<td>Trusted website</td>
+<td>Unknown website</td>
+</tr>
+
+<tr>
+<td>HTTPS site</td>
+<td>HTTP site</td>
+</tr>
+
+<tr>
+<td>Strong password</td>
+<td>Weak password</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- ================= SCENARIO GAME ================= -->
+<div class="card">
+<h2>🎮 Scenario Game</h2>
+
+<div class="scenario" id="scenarioText"></div>
+
+<button class="safe" onclick="checkAnswer('safe')">Safe</button>
+<button class="unsafe" onclick="checkAnswer('unsafe')">Unsafe</button>
+
+<p id="result"></p>
+
+<button class="primary" onclick="newScenario()">Next Scenario</button>
+</div>
+
+<!-- ================= SCENARIO CARDS ================= -->
+<div class="card">
+<h2>🧩 Scenario Cards</h2>
+<div id="cards"></div>
+</div>
+
+<!-- ================= MINI PROJECT ================= -->
+<div class="card">
+<h2>🧪 Mini Projects</h2>
+<ul>
+<li>Create a strong password</li>
+<li>List 3 unsafe behaviors</li>
+<li>Write 2 safe rules</li>
+</ul>
+
+<button class="primary" onclick="speak('Create a strong password and identify unsafe internet behaviors')">
+🔊 Listen
+</button>
+</div>
+
+</div>
+
+<script>
+
+// 🔊 Voice
+function speak(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'en-US';
+    speechSynthesis.speak(speech);
+}
+
+// 🎯 Scenarios
+let scenarios = [
+    {text: "Unknown person sends a link. What will you do?", answer: "unsafe"},
+    {text: "Using trusted educational website.", answer: "safe"},
+    {text: "Someone asks your password.", answer: "unsafe"},
+    {text: "HTTPS secure website.", answer: "safe"}
+];
+
+let current;
+
+function newScenario(){
+    current = scenarios[Math.floor(Math.random() * scenarios.length)];
+    document.getElementById("scenarioText").innerText = current.text;
+    document.getElementById("result").innerText = "";
+}
+
+function checkAnswer(choice){
+    if(choice === current.answer){
+        document.getElementById("result").innerText = "✅ Correct!";
+    } else {
+        document.getElementById("result").innerText = "❌ Wrong!";
+    }
+}
+
+// 🧩 Scenario Cards
+let cardData = [
+    "Unknown link received",
+    "Password request",
+    "Trusted website",
+    "Fake login page"
+];
+
+let cardContainer = document.getElementById("cards");
+
+cardData.forEach(item => {
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = item;
+    cardContainer.appendChild(div);
+});
+
+// INIT
+newScenario();
+
+</script>
+
+ 

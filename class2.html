@@ -1,0 +1,421 @@
+  
+<title>Class 02: Hardware & Software Adventure</title>
+<style>
+    :root {
+        --primary: #0081a7;
+        --secondary: #f07167;
+        --accent: #fed9b7;
+        --success: #2d6a4f;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #fdf0d5;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--primary);
+        font-size: 2.5rem;
+        text-shadow: 2px 2px #fff;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        margin: 20px 0;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        border-bottom: 5px solid var(--primary);
+        transition: 0.3s;
+    }
+
+    .card:hover { transform: translateY(-5px); }
+
+    .flex-container {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .info-box {
+        flex: 1;
+        padding: 15px;
+        border-radius: 15px;
+        background: var(--accent);
+        text-align: center;
+    }
+
+    button {
+        padding: 12px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        background: var(--primary);
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover { background: #00afb9; transform: scale(1.05); }
+
+    /* Game Zone */
+    .game-area {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .box {
+        flex: 1;
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 15px;
+        min-height: 250px;
+        border: 2px solid #ddd;
+    }
+
+    .item {
+        padding: 10px;
+        margin: 8px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 10px;
+        cursor: grab;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .dropzone {
+        min-height: 180px;
+        border: 3px dashed var(--primary);
+        border-radius: 15px;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    .dropzone.over { background: #e0f2f1; transform: scale(1.02); }
+
+    input {
+        padding: 15px;
+        width: 80%;
+        border-radius: 30px;
+        border: 2px solid #ddd;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .score-board {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--secondary);
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    /* Toggle & Games */
+        .toggle-area { text-align: center; padding: 20px; background: #fff3f3; border-radius: 15px; }
+        .human-box { font-size: 60px; margin: 10px; transition: 0.3s; display: inline-block; padding: 10px; border-radius: 50%; }
+        .active-hw { background: #ffcfd2; box-shadow: 0 0 15px var(--secondary); }
+        .active-sw { background: #bde0fe; box-shadow: 0 0 15px var(--primary); }
+
+        .game-area { display: flex; gap: 15px; margin-top: 20px; }
+        .box { flex: 1; background: #f8f9fa; padding: 15px; border-radius: 15px; min-height: 250px; border: 2px solid #ddd; }
+        .item { padding: 10px; margin: 8px; background: var(--secondary); color: white; border-radius: 10px; cursor: grab; text-align: center; }
+        .dropzone { min-height: 180px; border: 3px dashed var(--primary); border-radius: 15px; margin-top: 10px; }
+        .dropzone.over { background: #e0f2f1; transform: scale(1.02); }
+
+        .doctor-task { background: #f1f3f5; padding: 15px; border-radius: 10px; margin: 10px 0; border-left: 5px solid var(--secondary); }
+
+        /* Forms & Buttons */
+        input { padding: 12px; width: 85%; border-radius: 25px; border: 2px solid #ddd; outline: none; margin: 10px 0; }
+        button { padding: 12px 20px; margin: 5px; border: none; border-radius: 50px; cursor: pointer; background: var(--primary); color: white; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #00afb9; transform: scale(1.05); }
+
+        .score-board { font-size: 24px; font-weight: bold; color: var(--secondary); text-align: center; }
+        .feedback { font-weight: bold; margin-top: 10px; }
+        .badge { display: none; color: var(--success); font-weight: bold; text-align: center; font-size: 1.2rem; margin-top: 10px; }
+        .feedback { font-weight: bold; margin-top: 10px; }
+
+    .feedback { font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Hardware vs Software</h1>
+
+    <div class="card">
+        <h2>📘 সহজ পাঠ ও বাস্তব উদাহরণ</h2>
+        
+        <div class="flex-container">
+            <div class="info-box" style="background: #d8f3dc; border: 2px solid #b7e4c7;">
+                <h3>💪 Hardware</h3>
+                <p>কম্পিউটারের যে অংশগুলো আমরা <b>ছুঁতে পারি</b>। যেমন: মাউস, কীবোর্ড।</p>
+                <small><i>(আমাদের শরীরের মতো)</i></small>
+            </div>
+            <div class="info-box" style="background: #caf0f8; border: 2px solid #90e0ef;">
+                <h3>🧠 Software</h3>
+                <p>কম্পিউটারের ভেতরকার <b>প্রোগ্রাম</b> যা আমরা ছুঁতে পারি না। যেমন: গেম, উইন্ডোজ।</p>
+                <small><i>(স্মৃতি বা চিন্তার মতো)</i></small>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 25px; color: var(--primary);">🌟 বাস্তব জীবনের সাথে তুলনা</h3>
+        <div class="flex-container">
+            <div class="info-box" style="background: #fff;">
+                <p>🏃‍♂️ <b>শরীর ও মন:</b><br>হাত-পা হলো হার্ডওয়্যার, আর আমাদের চিন্তা-ভাবনা হলো সফটওয়্যার।</p>
+            </div>
+            <div class="info-box" style="background: #fff;">
+                <p>🎵 <b>মিউজিক প্লেয়ার:</b><br>মোবাইল ফোনটি হার্ডওয়্যার, কিন্তু ভেতরের গানগুলো হলো সফটওয়্যার।</p>
+            </div>
+            <div class="info-box" style="background: #fff;">
+                <p>📖 <b>বই ও গল্প:</b><br>কাগজের বইটি হার্ডওয়্যার, আর ভেতরের গল্প বা জ্ঞান হলো সফটওয়্যার।</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 25px; color: var(--primary);">📊 মূল পার্থক্যসমূহ</h3>
+        <div style="overflow-x: auto;">
+            <table style="width:100%; border-collapse: collapse; text-align: left; background: #fff; border-radius: 10px; overflow: hidden;">
+                <tr style="background-color: #0a9396; color: white;">
+                    <th style="padding: 15px; border: 1px solid #ddd;">বৈশিষ্ট্য</th>
+                    <th style="padding: 15px; border: 1px solid #ddd;">হার্ডওয়্যার</th>
+                    <th style="padding: 15px; border: 1px solid #ddd;">সফটওয়্যার</th>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">স্পর্শ</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">এটি স্পর্শ করা যায় 🖐️</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">এটি স্পর্শ করা যায় না 🚫</td>
+                </tr>
+                <tr style="background-color: #f9f9f9;">
+                    <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">প্রকৃতি</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">ভৌত বা ফিজিক্যাল যন্ত্রাংশ</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">ডিজিটাল প্রোগ্রাম বা কোড</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">উদাহরণ</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">মাউস, মনিটর, CPU</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">উইন্ডোজ, ক্রোম, গেমস</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 25px;">
+            <button onclick="speak('কম্পিউটার সিস্টেমের দুটি প্রধান ভাগ। হার্ডওয়্যার হলো কম্পিউটারের শরীর আর সফটওয়্যার হলো তার বুদ্ধি।')" style="box-shadow: 0 4px 10px rgba(10, 147, 150, 0.3);">
+                🔊 পাঠটি শোনো (বাংলায়)
+            </button>
+        </div>
+    </div>
+</div>
+<div class="card toggle-area">
+        <h3>🔄 "Body & Soul" Toggle গেম</h3>
+        <p>বাটন ক্লিক করে হার্ডওয়্যার ও সফটওয়্যারের পার্থক্য দেখো:</p>
+        <div id="humanEmoji" class="human-box">👤</div>
+        <br>
+        <button onclick="toggleVisual('hw')">শরীরের অঙ্গ (Hardware)</button>
+        <button onclick="toggleVisual('sw')">বুদ্ধি ও মন (Software)</button>
+        <p id="toggleText" class="feedback"></p>
+    </div>
+    <div class="card">
+        <h3>🎯 ড্র্যাগ অ্যান্ড ড্রপ চ্যালেঞ্জ</h3>
+        <div class="score-board">⭐ পয়েন্ট: <span id="score">0</span></div>
+        <p style="text-align:center">নিচের আইটেমগুলো সঠিক বাক্সে টেনে বসাও!</p>
+
+        <div class="game-area">
+            <div class="box">
+                <h4 style="text-align:center">জিনিসপত্র</h4>
+                <div id="items">
+                    <div class="item" draggable="true" id="i1" data-type="hardware">Monitor</div>
+                    <div class="item" draggable="true" id="i2" data-type="software">Chrome</div>
+                    <div class="item" draggable="true" id="i3" data-type="hardware">CPU Box</div>
+                    <div class="item" draggable="true" id="i4" data-type="software">Minecraft</div>
+                    <div class="item" draggable="true" id="i5" data-type="hardware">Printer</div>
+                </div>
+            </div>
+
+            <div class="box">
+                <h4 style="text-align:center; color: var(--secondary)">Hardware (ছুঁতে পারি)</h4>
+                <div class="dropzone" id="hardware"></div>
+            </div>
+
+            <div class="box">
+                <h4 style="text-align:center; color: var(--primary)">Software (ছুঁতে পারি না)</h4>
+                <div class="dropzone" id="software"></div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <h3>🚑 "System Doctor" চ্যালেঞ্জ</h3>
+        <p>সমস্যা দেখে সঠিক চিকিৎসা (Fix) বেছে নাও:</p>
+        <div class="doctor-task">
+            <p>১. "আমার মাউসের তার ছিঁড়ে গেছে।"</p>
+            <button onclick="checkDr(true, 'dr1')">Hardware Fix 🛠️</button>
+            <button onclick="checkDr(false, 'dr1')">Software Fix 💻</button>
+            <span id="dr1"></span>
+        </div>
+        <div class="doctor-task">
+            <p>২. "গেমটি ওপেন হচ্ছে না, মেমোরি ফুল দেখাচ্ছে।"</p>
+            <button onclick="checkDr(false, 'dr2')">Hardware Fix 🛠️</button>
+            <button onclick="checkDr(true, 'dr2')">Software Fix 💻</button>
+            <span id="dr2"></span>
+        </div>
+        <div id="badgeArea" class="badge">🎖️ অভিনন্দন! তুমি একজন Certified System Doctor!</div>
+    </div>
+
+    <div class="card">
+        <h3>✍️ চটজলদি উত্তর</h3>
+        <p><b>"Paint"</b> বা ছবি আঁকার অ্যাপটি কি হার্ডওয়্যার না কি সফটওয়্যার?</p>
+        <input type="text" id="typeAnswer" oninput="checkTyping()" placeholder="এখানে উত্তর লেখো...">
+        <div id="typeFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card">
+        <h3>🧪 কুইজ টাইম</h3>
+        <p>কম্পিউটার কি সফটওয়্যার ছাড়া চলতে পারবে?</p>
+        <button onclick="quiz(false, 'q1')">হ্যাঁ, পারবে</button>
+        <button onclick="quiz(true, 'q1')">না, পারবে না</button>
+        <div id="q1Feedback" class="feedback"></div>
+    </div>
+
+    <div style="text-align:center; margin-bottom: 50px;">
+        <button onclick="nextLevel()" style="background:var(--secondary); padding: 20px 50px; font-size: 20px;">পরবর্তী লেভেলে যাও 🚀</button>
+    </div>
+</div>
+
+<script>
+let score = 0;
+let solvedDr = 0;
+let draggedItem = null;
+// Audio & Visual Toggle
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance();
+    msg.text = text;
+    msg.lang = 'bn-BD';
+    window.speechSynthesis.speak(msg);
+}
+function toggleVisual(type) {
+    const emoji = document.getElementById('humanEmoji');
+    const txt = document.getElementById('toggleText');
+    if(type === 'hw') {
+        emoji.innerText = "💪";
+        emoji.className = "human-box active-hw";
+        txt.innerText = "Hardware: এগুলো কম্পিউটারের শরীর!";
+    } else {
+        emoji.innerText = "🧠";
+        emoji.className = "human-box active-sw";
+        txt.innerText = "Software: এগুলো কম্পিউটারের বুদ্ধি!";
+    }
+}
+
+// Drag and Drop Logic
+const items = document.querySelectorAll('.item');
+const dropzones = document.querySelectorAll('.dropzone');
+
+items.forEach(item => {
+    item.addEventListener('dragstart', (e) => {
+        draggedItem = item;
+        e.dataTransfer.setData('text', item.id);
+    });
+});
+
+dropzones.forEach(zone => {
+    zone.addEventListener('dragover', e => {
+        e.preventDefault();
+        zone.classList.add('over');
+    });
+
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+
+    zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('over');
+        const type = draggedItem.getAttribute('data-type');
+
+        if (type === zone.id) {
+            zone.appendChild(draggedItem);
+            score++;
+            document.getElementById('score').innerText = score;
+            draggedItem.style.background = "#2d6a4f";
+            draggedItem.draggable = false;
+        } else {
+            alert("❌ উফ! এটা তো ভুল বক্স। আবার চেষ্টা করো!");
+        }
+        draggedItem = null;
+    });
+});
+// System Doctor Logic
+function checkDr(isCorrect, id) {
+    const span = document.getElementById(id);
+    if(isCorrect) {
+        span.innerText = " ✅ সঠিক!";
+        span.style.color = "green";
+        solvedDr++;
+    } else {
+        span.innerText = " ❌ ভুল!";
+        span.style.color = "red";
+    }
+    if(solvedDr >= 2) document.getElementById('badgeArea').style.display = "block";
+}
+// Typing Logic
+function checkTyping() {
+    const ans = document.getElementById('typeAnswer').value.toLowerCase();
+    const fb = document.getElementById('typeFeedback');
+    if(ans === "software" || ans === "সফটওয়্যার") {
+        fb.innerText = "✅ একদম ঠিক!";
+        fb.style.color = "green";
+        score++;
+    }
+}
+// Real-time Typing Logic
+function checkTyping() {
+    const ans = document.getElementById('typeAnswer').value.toLowerCase();
+    const fb = document.getElementById('typeFeedback');
+    if(ans === "software" || ans === "সফটওয়্যার") {
+        fb.innerText = "✅ দারুণ! তুমি ঠিক ধরেছ।";
+        fb.style.color = "green";
+    } else if (ans.length > 3) {
+        fb.innerText = "🤔 ভালো করে ভেবে দেখো তো?";
+        fb.style.color = "orange";
+    }
+}
+
+// Quiz Logic
+function quiz(correct, id) {
+    const fb = document.getElementById(id + 'Feedback');
+    if(correct) {
+        fb.innerText = "✅ একদম ঠিক! সফটওয়্যার ছাড়া হার্ডওয়্যার প্রাণহীন।";
+        fb.style.color = "green";
+        score += 2;
+        document.getElementById('score').innerText = score;
+    } else {
+        fb.innerText = "❌ ভুল! সফটওয়্যার ছাড়া কম্পিউটার কাজই করতে পারবে না।";
+        fb.style.color = "red";
+    }
+}
+
+// Audio Logic
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance();
+    msg.text = text;
+    msg.lang = 'bn-BD';
+    window.speechSynthesis.speak(msg);
+}
+
+function nextLevel() {
+    if (score >= 5) {
+        alert("🎉 অভিনন্দন! তুমি হার্ডওয়্যার এবং সফটওয়্যার চিনে ফেলেছ!");
+    } else {
+        alert("❗ গেমটি খেলো এবং অন্তত ৫ পয়েন্ট সংগ্রহ করো!");
+    }
+}
+</script>
+
+ 

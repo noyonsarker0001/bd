@@ -1,0 +1,177 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 06 - Keyboard Skills</title>
+
+<style>
+body { font-family: Arial; background:#eef7ff; margin:0; }
+.container { max-width:900px; margin:auto; padding:20px; }
+h1 { text-align:center; color:#0a4d68; }
+.card { background:white; padding:20px; margin:15px 0; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+button { padding:10px 15px; margin:5px; border:none; border-radius:8px; background:#0a9396; color:white; cursor:pointer; }
+button:hover { background:#007f5f; }
+.center { text-align:center; }
+input { padding:10px; width:80%; margin-top:10px; }
+
+.text-display { font-size:18px; margin:10px 0; }
+.correct { color:green; }
+.wrong { color:red; text-decoration: underline; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>⌨️ Class 06: Keyboard Skills</h1>
+
+<!-- 1. Concept -->
+<div class="card">
+<h3>📘 Concept</h3>
+<p>A keyboard is used to type letters, numbers and symbols. It helps us communicate with the computer.</p>
+</div>
+
+<!-- 2. Key Practice Game -->
+<div class="card center">
+<h3>🎮 Key Practice Game</h3>
+<p id="randomKey">Press: A</p>
+<input type="text" id="keyInput" onkeyup="checkKey()" maxlength="1">
+<p id="keyFeedback"></p>
+</div>
+
+<div class="card center">
+<h3>⚡ Smart Typing Practice</h3>
+<p class="text-display" id="displayText">Type: I use computer for study</p>
+<input type="text" id="typingInput" oninput="checkTyping()">
+<p id="feedback"></p>
+</div>
+
+<div class="card center">
+<h3>🏁 Speed Round</h3>
+<button onclick="startRound()">▶ Start</button>
+<p id="timer">Time: 15</p>
+<input type="text" id="speedInput">
+<p id="result"></p>
+</div>
+
+<div class="card center">
+<h3>🏆 Result</h3>
+<p id="final"></p>
+<button onclick="showResult()">Show Result</button>
+</div>
+
+</div>
+
+<!-- Sound -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="errorSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+let score = 0;
+ 
+// Key Practice
+const keys = ['A','S','D','F','J','K','L'];
+function checkKey(){
+  let expected = document.getElementById("randomKey").innerText.split(": ")[1];
+  let val = document.getElementById("keyInput").value.toUpperCase();
+
+  if(val === expected){
+    document.getElementById("keyFeedback").innerText = "✅ Correct";
+    score++;
+    let next = keys[Math.floor(Math.random()*keys.length)];
+    document.getElementById("randomKey").innerText = "Press: " + next;
+    document.getElementById("keyInput").value = "";
+  } else {
+    document.getElementById("keyFeedback").innerText = "❌ Try again";
+  }
+}
+document.getElementById("speedInput").addEventListener("change", function(){
+  let end = new Date();
+  let time = (end - startTime)/1000;
+  score++;
+  document.getElementById("speedResult").innerText = "⏱ Time: " + time + "s";
+});
+
+// Sentence Fill
+function checkFill(){
+  let val = document.getElementById("fillInput").value.toLowerCase();
+  if(val === "smart"){
+    score++;
+    document.getElementById("fillResult").innerText = "✅ Correct";
+  } else {
+    document.getElementById("fillResult").innerText = "❌ Wrong";
+  }
+}
+// Speed Typing
+let startTime;
+function startSpeed(){
+  startTime = new Date();
+}
+
+
+// Voice
+function speak(text){
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'en-US';
+  window.speechSynthesis.speak(speech);
+}
+
+// Typing Check with highlight
+const target = "i use computer for study";
+const clickSound = document.getElementById("clickSound");
+const errorSound = document.getElementById("errorSound");
+
+function checkTyping(){
+  let input = document.getElementById("typingInput").value.toLowerCase();
+  let output = "";
+
+  for(let i=0;i<input.length;i++){
+    if(input[i] === target[i]){
+      output += `<span class='correct'>${input[i]}</span>`;
+      clickSound.play();
+    } else {
+      output += `<span class='wrong'>${input[i]}</span>`;
+      errorSound.play();
+    }
+  }
+
+  document.getElementById("displayText").innerHTML = output;
+
+  if(input === target){
+    score++;
+    document.getElementById("feedback").innerText = "✅ Perfect typing!";
+  }
+}
+
+// Speed Round
+let time = 15;
+let interval;
+
+function startRound(){
+  speak('Start typing fast');
+  interval = setInterval(()=>{
+    time--;
+    document.getElementById("timer").innerText = "Time: " + time;
+
+    if(time<=0){
+      clearInterval(interval);
+      score++;
+      document.getElementById("result").innerText = "Typed: " + document.getElementById("speedInput").value;
+    }
+  },1000);
+}
+
+// Final Result
+function showResult(){
+  let level = "";
+  if(score < 2) level = "🥉 Beginner";
+  else if(score < 4) level = "🥈 Intermediate";
+  else level = "🏆 Typing Master";
+
+  document.getElementById("final").innerText = "Score: " + score + " | " + level;
+}
+</script>
+
+</body>
+</html>

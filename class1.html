@@ -1,0 +1,386 @@
+<title>অধ্যায় ১: কম্পিউটারের জাদু</title>
+    <style>
+        :root {
+            --primary: #005f73;
+            --secondary: #ee9b00;
+            --accent: #94d2bd;
+            --light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 8px;
+            background: #ccc;
+            z-index: 1000;
+        }
+        #progress {
+            height: 100%;
+            width: 15%;
+            background: var(--secondary);
+            transition: width 0.4s;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            margin-bottom: -20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--secondary);
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h3 { color: #d9480f; }
+
+        /* IPO Section Styles */
+        .ipo-container {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+        .ipo-box {
+            background: var(--accent);
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .btn-audio { background: #0a9396; color: white; }
+        .btn-choice { background: #e7f5ff; border: 2px solid #339af0; color: #1971c2; }
+        .btn-choice:hover { background: #339af0; color: white; }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* Comment Section */
+        .comment-box {
+            border-top: 1px solid #eee;
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+        input[type="text"] {
+            width: 75%;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .next-lvl {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+         
+    .map-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .level-card {
+        width: 200px;
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        position: relative;
+    }
+
+    /* আনলকড বাটন (Active) */
+    .unlocked {
+        background: #0081a7;
+        color: white;
+        border: 3px solid #00afb9;
+    }
+
+    /* লকড বাটন (Disabled) */
+    .locked {
+        background: #e0e0e0;
+        color: #888;
+        cursor: not-allowed;
+        filter: grayscale(1);
+        opacity: 0.7;
+    }
+
+    .level-card .icon { font-size: 40px; margin-bottom: 10px; }
+    .level-card .status { font-size: 12px; margin-top: 10px; font-weight: bold; }
+
+    .level-card:hover.unlocked { transform: scale(1.05); }
+ 
+    </style>
+</head>
+<body>
+
+<div class="progress-bar"><div id="progress"></div></div>
+
+<div class="container">
+    <div class="header">
+        <h1>🖥️ কম্পিউটার পরিচিতি (অধ্যায় ১)</h1>
+        <p>সহজ ভাষায় শেখার শুরু এখানেই!</p>
+    </div>
+
+    <div class="card">
+        <h2>📘 কম্পিউটার আসলে কী?</h2>
+        <p>কম্পিউটার হলো একটি অত্যন্ত দ্রুতগামী <b>ইলেকট্রনিক যন্ত্র</b>। এটি নিজে নিজে কিছু করতে পারে না, আমরা তাকে যে নির্দেশ দেই, সে অনুযায়ী সে কাজ করে।</p>
+        
+        <div class="ipo-container">
+            <div class="ipo-box">📥 ইনপুট<br><small>(তথ্য দেওয়া)</small></div>
+            <div class="ipo-box">⚙️ প্রসেসিং<br><small>(কাজ করা)</small></div>
+            <div class="ipo-box">📤 আউটপুট<br><small>(ফলাফল)</small></div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn btn-audio" onclick="speak('কম্পিউটার একটি ইলেকট্রনিক যন্ত্র যা ইনপুট নেয় এবং প্রসেস করে আউটপুট দেয়।')">🔊 বাংলা শুনো</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🎮 ছোট একটি পরীক্ষা</h3>
+        <p>নিচের কোনটি কম্পিউটারের <b>মস্তিষ্ক (Brain)</b> বলা হয়?</p>
+        <button class="btn btn-choice" onclick="checkAnswer(false, 'quiz1')">Monitor</button>
+        <button class="btn btn-choice" onclick="checkAnswer(true, 'quiz1')">CPU</button>
+        <button class="btn btn-choice" onclick="checkAnswer(false, 'quiz1')">Keyboard</button>
+        <div id="quiz1-feedback" class="feedback"></div>
+    </div>
+
+    <div class="card">
+        <h2>🚀 কম্পিউটার কেন স্পেশাল?</h2>
+        <ul>
+            <li><b>গতি:</b> সেকেন্ডের মধ্যে লক্ষ লক্ষ হিসাব করতে পারে।</li>
+            <li><b>স্মৃতি:</b> অনেক তথ্য ভুলে না গিয়ে মনে রাখতে পারে।</li>
+            <li><b>নির্ভুলতা:</b> কম্পিউটার কখনো নিজের থেকে ভুল করে না।</li>
+        </ul>
+    </div>
+    <div class="card" id="activityCard">
+        <h3>🎮 Mystery Mission</h3>
+        <p>নিচের কোন কাজটি কম্পিউটার <b>করতে পারে না (CANNOT)</b>?</p>
+        <button class="btn btn-choice" onclick="checkActivity(false, this)">Type Homework</button>
+        <button class="btn btn-choice" onclick="checkActivity(true, this)">Taste a Mango</button>
+        <button class="btn btn-choice" onclick="checkActivity(false, this)">Send Email</button>
+        <div id="actFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card">
+        <h3>🧪 Quick Check</h3>
+        <p>কম্পিউটার কি কোনো জীবন্ত বস্তু (Living thing)?</p>
+        <button class="btn btn-choice" onclick="checkQuiz(false, this)">হ্যাঁ, এটা জীবন্ত!</button>
+        <button class="btn btn-choice" onclick="checkQuiz(true, this)">না, এটি একটি মেশিন।</button>
+        <div id="quizFeedback" class="feedback"></div>
+    </div>
+    <div class="card">
+        <h3>💬 তোমার মতামত</h3>
+        <p>কম্পিউটার দিয়ে তুমি ভবিষ্যতে কী করতে চাও? নিচে লিখে জানাও:</p>
+        <div class="comment-box">
+            <input type="text" id="userInput" placeholder="এখানে লেখো...">
+            <button class="btn btn-audio" onclick="postComment()">পোস্ট করো</button>
+            <div id="postArea" style="margin-top:15px; font-style: italic; color: #555;"></div>
+        </div>
+    </div>
+
+    <a href="#" class="next-lvl" onclick="finishLevel()">পরবর্তী ধাপ 🚀</a>
+    <div class="course-map">
+    <h2>🚀 তোমার শেখার যাত্রা (Learning Path)</h2>
+    <div class="map-container">
+        <div class="level-card unlocked" id="lvl1" onclick="goToClass(1)">
+            <div class="icon">📖</div>
+            <span>ক্লাস ১: কম্পিউটারের জাদু</span>
+            <div class="status">✅ শেষ হয়েছে</div>
+        </div>
+
+        <div class="level-card locked" id="lvl2" onclick="goToClass(2)">
+            <div class="icon">🔒</div>
+            <span>ক্লাস ২: হার্ডওয়্যার ও সফটওয়্যার</span>
+            <div class="status">তালাবদ্ধ</div>
+        </div>
+
+        <div class="level-card locked" id="lvl3" onclick="goToClass(3)">
+            <div class="icon">🔒</div>
+            <span>ক্লাস ৩: ইনপুট ও আউটপুট</span>
+            <div class="status">তালাবদ্ধ</div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+    let score = 15;
+
+    function checkAnswer(isCorrect, id) {
+        const feedback = document.getElementById(id + '-feedback');
+        feedback.style.display = "block";
+        if (isCorrect) {
+            feedback.innerHTML = "✅ দারুণ! CPU-ই হলো কম্পিউটারের আসল মাথা।";
+            feedback.style.background = "#d3f9d8";
+            feedback.style.color = "#2b8a3e";
+            updateProgress(20);
+        } else {
+            feedback.innerHTML = "❌ উফ! একটু ভুল হয়ে গেল। আবার চেষ্টা করো।";
+            feedback.style.background = "#fff5f5";
+            feedback.style.color = "#c92a2a";
+        }
+    }
+    // এই ফাংশনগুলো <script> এর ভেতরে থাকবে
+    function checkActivity(isCorrect, btn) {
+        let feedback = document.getElementById("actFeedback");
+        feedback.style.display = "block";
+        if(isCorrect) {
+            feedback.innerHTML = "✅ সঠিক! কম্পিউটার আম খেতে পারে না! 😂";
+            feedback.style.background = "#d3f9d8";
+            feedback.style.color = "#2b8a3e";
+            updateProgress(15);
+        } else {
+            feedback.innerHTML = "❌ ভুল! কম্পিউটার এই কাজটা অনায়াসেই করতে পারে।";
+            feedback.style.background = "#fff5f5";
+            feedback.style.color = "#c92a2a";
+        }
+    }
+
+    function checkQuiz(isCorrect, btn) {
+        let feedback = document.getElementById("quizFeedback");
+        feedback.style.display = "block";
+        if(isCorrect) {
+            feedback.innerHTML = "🌟 একদম ঠিক! এটি একটি জড় পদার্থ বা ইলেকট্রনিক মেশিন।";
+            feedback.style.background = "#d3f9d8";
+            feedback.style.color = "#2b8a3e";
+            updateProgress(15);
+        } else {
+            feedback.innerHTML = "😅 না বন্ধু! কম্পিউটারের আমাদের মতো প্রাণ নেই।";
+            feedback.style.background = "#fff5f5";
+            feedback.style.color = "#c92a2a";
+        }
+    }
+
+    function updateProgress(amt) {
+        score += amt;
+        if(score > 100) score = 100;
+        document.getElementById('progress').style.width = score + "%";
+    }
+
+    function speak(text) {
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = text;
+        msg.lang = 'bn-BD';
+        window.speechSynthesis.speak(msg);
+    }
+
+    function postComment() {
+        const val = document.getElementById('userInput').value;
+        if(val) {
+            document.getElementById('postArea').innerHTML = "📌 তুমি লিখেছ: " + val;
+            document.getElementById('userInput').value = "";
+            updateProgress(10);
+            alert("সাবাশ! তোমার মতামত জমা হয়েছে।");
+        }
+    }
+
+    function finishLevel() {
+        if(score >= 40) {
+            alert("অভিনন্দন! তুমি অধ্যায় ১ সফলভাবে শেষ করেছ। পরবর্তী অধ্যায়: হার্ডওয়্যার ও সফটওয়্যার।");
+        } else {
+            alert("আগে কুইজ এবং মতামত সেকশনটি পূরণ করো!");
+        }
+    }
+     
+    // পেজ লোড হওয়ার সময় চেক করবে ইউজার কতটুকু শেষ করেছে
+    window.onload = function() {
+        checkProgress();
+    };
+
+    function checkProgress() {
+        let completedLevel = localStorage.getItem("userProgress") || 1; // ডিফল্ট ১
+        
+        for (let i = 2; i <= 3; i++) {
+            if (completedLevel >= i) {
+                let card = document.getElementById('lvl' + i);
+                card.classList.remove('locked');
+                card.classList.add('unlocked');
+                card.querySelector('.icon').innerText = "📂"; // লক আইকন বদলে ফোল্ডার
+                card.querySelector('.status').innerText = "চালু হয়েছে";
+            }
+        }
+    }
+
+    function finishLevel() {
+    // প্রোগ্রেস স্কোর ৪০ বা তার বেশি হলে পরবর্তী লেভেলে যাবে
+    if(score >= 40) {
+        // ১. লেভেল আনলক করার মেইন কাজ
+        unlockNextLevel(1); 
+        
+        alert("🎉 অভিনন্দন! তুমি অধ্যায় ১ সফলভাবে শেষ করেছ। ক্লাস ২ এখন আনলক হয়েছে।");
+        
+        // ২. ইউজারকে সরাসরি কোর্স ম্যাপে বা পরবর্তী ক্লাসে পাঠানো (নিচের যেকোনো একটি বেছে নাও)
+        // যদি তোমার ম্যাপের ফাইলের নাম course_map.html হয়:
+        window.location.href = "course_map.html"; 
+        
+        // অথবা সরাসরি ক্লাস ২-এ পাঠাতে চাইলে নিচের লাইনটি ব্যবহার করো:
+        // window.location.href = "class2.html"; 
+
+    } else {
+        // যদি স্কোর কম থাকে
+        alert("❗ তোমার প্রোগ্রেস এখনো " + score + "%। আগে সব কুইজ এবং মতামত সেকশনটি পূরণ করে অন্তত ৪০% প্রোগ্রেস করো!");
+    }
+}
+
+function unlockNextLevel(currentLvl) {
+    // ব্রাউজারের মেমোরিতে লেভেল ২ সেভ করা
+    localStorage.setItem("userProgress", 2);
+    
+    // কনসোলে চেক করার জন্য (ডেভেলপারদের জন্য সুবিধা)
+    console.log("Next level unlocked! Progress saved: " + localStorage.getItem("userProgress"));
+}
+</script>
+
+ 

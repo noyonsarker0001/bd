@@ -1,0 +1,372 @@
+   
+    <title>Class 03 - Input & Output Devices</title>
+    <style>
+        :root {
+            --primary: #0a4d68;
+            --secondary: #088395;
+            --accent: #00ffca;
+            --light: #f0f8ff;
+            --success: #2d6a4f;
+            --danger: #c92a2a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* কার্ড স্টাইল */
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary);
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-3px); }
+
+        h3 { color: var(--secondary); margin-top: 0; }
+
+        .flex-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .info-box {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        /* ড্র্যাগ অ্যান্ড ড্রপ গেম (ছবির মতো ডিজাইন) */
+        .game-container {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .game-card {
+            background: #fff;
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            text-align: left;
+        }
+
+        .game-card h4 {
+            font-size: 1.1rem;
+            color: #000;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .item {
+            background-color: #0a9396;
+            color: white;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            cursor: grab;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .item:hover {
+            background-color: #005f73;
+            transform: translateY(-2px);
+        }
+
+        .dropzone {
+            min-height: 250px;
+            border: 2px dashed #cccccc;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px;
+            transition: 0.3s;
+        }
+
+        .dropzone.over {
+            background-color: #f8f9fa;
+            border-color: #0a9396;
+        }
+
+        /* কুইজ ও বাটন */
+        .quiz-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin: 20px auto;
+            display: block;
+            background: #eee;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: var(--secondary);
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background: var(--primary); transform: scale(1.05); }
+
+        input[type="text"] {
+            padding: 12px 20px;
+            width: 80%;
+            border-radius: 30px;
+            border: 2px solid #ddd;
+            font-size: 16px;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        .score-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .center { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎯 Class 03: Input & Output Devices</h1>
+    <div class="score-display">⭐ পয়েন্ট: <span id="scoreText">0</span></div>
+
+    <div class="card">
+        <h3>📘 ইনপুট ও আউটপুট কী?</h3>
+        <p>কম্পিউটারকে আমরা যা বলি বা দেই তা হলো <b>Input</b>। আর কম্পিউটার কাজ শেষে আমাদের যা দেখায় তা হলো <b>Output</b>।</p>
+        
+        <div class="flex-container">
+            <div class="info-box" style="background: #e7f5ff;">
+                <strong>📥 ইনপুট (Input):</strong> 
+                <p>আমাদের পঞ্চইন্দ্রিয়ের মতো। যেমন: কীবোর্ড, মাউস।</p>
+            </div>
+            <div class="info-box" style="background: #fff4e6;">
+                <strong>📤 আউটপুট (Output):</strong> 
+                <p>আমাদের মুখ বা অঙ্গভঙ্গির মতো। যেমন: মনিটর, স্পিকার।</p>
+            </div>
+        </div>
+        <div class="center" style="margin-top: 15px;">
+            <button onclick="speak('কম্পিউটার ইনপুট ডিভাইসের মাধ্যমে নির্দেশ নেয় এবং আউটপুটের মাধ্যমে ফল দেখায়।')">🔊 পাঠটি শোনো</button>
+        </div>
+    </div>
+    <div class="card">
+    <h3>🔄 আইপিও (IPO) সাইকেল কী?</h3>
+    <p>কম্পিউটার কীভাবে কাজ করে তা ৩টি সহজ ধাপে নিচে দেখো:</p>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+        <div style="background: #e7f5ff; padding: 15px; border-radius: 12px; border-left: 6px solid #339af0; display: flex; align-items: center; gap: 15px;">
+            <div style="font-size: 24px;">📥</div>
+            <div>
+                <strong>ধাপ ১ - ইনপুট (Input):</strong>
+                <p style="margin: 5px 0 0;">তুমি কীবোর্ডে লিখলে <code style="background: #fff; padding: 2px 6px; border-radius: 4px;">2 + 2</code></p>
+            </div>
+        </div>
+
+        <div style="background: #fff4e6; padding: 15px; border-radius: 12px; border-left: 6px solid #fd7e14; display: flex; align-items: center; gap: 15px;">
+            <div style="font-size: 24px;">⚙️</div>
+            <div>
+                <strong>ধাপ ২ - প্রসেসিং (Process):</strong>
+                <p style="margin: 5px 0 0;">কম্পিউটারের মগজ (CPU) হিসেব করলো উত্তর কত হবে।</p>
+            </div>
+        </div>
+
+        <div style="background: #ebfbee; padding: 15px; border-radius: 12px; border-left: 6px solid #40c057; display: flex; align-items: center; gap: 15px;">
+            <div style="font-size: 24px;">📤</div>
+            <div>
+                <strong>ধাপ ৩ - আউটপুট (Output):</strong>
+                <p style="margin: 5px 0 0;">মনিটরে উত্তর দেখা গেল <code style="background: #fff; padding: 2px 6px; border-radius: 4px;">4</code>!</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card">
+        <h3>🍎 বাস্তব উদাহরণ (IPO Cycle)</h3>
+        <p>জুস বানানো দিয়ে শেখা যাক:</p>
+        <ul>
+            <li><b>ইনপুট:</b> ব্লেন্ডারে ফল দেওয়া।</li>
+            <li><b>প্রসেসিং:</b> ব্লেন্ডার ফলগুলো পিষে ফেলা।</li>
+            <li><b>আউটপুট:</b> গ্লাসে সুস্বাদু জুস পাওয়া।</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>🎮 গেম: সঠিক বক্সে ডিভাইস সাজাও</h3>
+        <div class="game-container">
+            <div class="game-card">
+                <h4>Devices</h4>
+                <div id="items">
+                    <div class="item" draggable="true" id="i1" data-type="input">Keyboard ⌨️</div>
+                    <div class="item" draggable="true" id="i2" data-type="input">Mouse 🖱️</div>
+                    <div class="item" draggable="true" id="i3" data-type="output">Monitor 🖥️</div>
+                    <div class="item" draggable="true" id="i4" data-type="output">Speaker 🔊</div>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <h4 style="color: var(--secondary)">Input Devices</h4>
+                <div class="dropzone" id="input"></div>
+            </div>
+
+            <div class="game-card">
+                <h4 style="color: #d9480f">Output Devices</h4>
+                <div class="dropzone" id="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card center">
+        <h3>🖼️ চিনতে পারো কি?</h3>
+        <p>নিচের ডিভাইসটি কি ইনপুট নাকি আউটপুট?</p>
+        <img src="https://img.icons8.com/color/144/000000/keyboard.png" class="quiz-img" alt="Keyboard">
+        
+        <div>
+            <button onclick="checkQuiz('input')">ইনপুট (Input)</button>
+            <button onclick="checkQuiz('output')">আউটপুট (Output)</button>
+        </div>
+        <div id="quizFeedback"></div>
+    </div>
+
+    <div class="card">
+        <h3>✍️ তোমার উত্তর লেখো</h3>
+        <p>একটি ইনপুট ডিভাইসের নাম ইংরেজিতে লেখো (যেমন: Mouse):</p>
+        <input type="text" id="userInput" placeholder="এখানে টাইপ করো..." oninput="checkWriting()">
+        <div id="writeFeedback" style="margin-top:10px; font-weight:bold;"></div>
+    </div>
+
+    <div class="center" style="margin-bottom: 50px;">
+        <button onclick="finishClass()" style="background: var(--success); padding: 20px 60px; font-size: 20px;">
+            ক্লাস ৩ শেষ করো 🚀
+        </button>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let draggedItem = null;
+
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = text;
+        msg.lang = 'bn-BD';
+        window.speechSynthesis.speak(msg);
+    }
+
+    // ড্র্যাগ অ্যান্ড ড্রপ লজিক
+    const items = document.querySelectorAll('.item');
+    const dropzones = document.querySelectorAll('.dropzone');
+
+    items.forEach(item => {
+        item.addEventListener('dragstart', function() {
+            draggedItem = this;
+            setTimeout(() => this.style.opacity = "0.5", 0);
+        });
+        item.addEventListener('dragend', function() {
+            this.style.opacity = "1";
+        });
+    });
+
+    dropzones.forEach(zone => {
+        zone.addEventListener('dragover', e => {
+            e.preventDefault();
+            zone.classList.add('over');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+        zone.addEventListener('drop', function() {
+            this.classList.remove('over');
+            if (!draggedItem) return;
+
+            const type = draggedItem.getAttribute('data-type');
+            if (type === this.id) {
+                this.appendChild(draggedItem);
+                updateScore(1);
+                draggedItem.style.background = "#2d6a4f";
+                draggedItem.draggable = false;
+                draggedItem.style.cursor = "default";
+            } else {
+                alert("❌ ভুল বক্স! সঠিক বক্সে টেনে আনো।");
+            }
+            draggedItem = null;
+        });
+    });
+
+    function checkQuiz(ans) {
+        const feedback = document.getElementById('quizFeedback');
+        if (ans === 'input') {
+            feedback.innerHTML = "✅ সাবাশ! কীবোর্ড একটি ইনপুট ডিভাইস।";
+            feedback.style.color = "green";
+            updateScore(1);
+        } else {
+            feedback.innerHTML = "❌ ভুল হয়েছে! আবার ভাবো তো?";
+            feedback.style.color = "red";
+        }
+    }
+
+    function checkWriting() {
+        const val = document.getElementById('userInput').value.toLowerCase().trim();
+        const fb = document.getElementById('writeFeedback');
+        const inputDevices = ["mouse", "keyboard", "microphone", "scanner", "webcam"];
+        if (inputDevices.includes(val)) {
+            fb.innerText = "🌟 দারুণ! এটি একটি ইনপুট ডিভাইস।";
+            fb.style.color = "green";
+        } else {
+            fb.innerText = "";
+        }
+    }
+
+    function updateScore(points) {
+        score += points;
+        document.getElementById('scoreText').innerText = score;
+    }
+
+    function finishClass() {
+        if (score >= 3) {
+            alert("🎊 অভিনন্দন! তুমি সব চ্যালেঞ্জ পূরণ করেছ!");
+        } else {
+            alert("❗ সব অ্যাক্টিভিটি শেষ করে অন্তত ৩ পয়েন্ট সংগ্রহ করো!");
+        }
+    }
+</script>
+

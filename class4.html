@@ -1,0 +1,344 @@
+  
+<title>Class 04 - Device Practice</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f0f8ff;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #0a4d68;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #0a9396;
+  color: white;
+}
+
+button:hover {
+  background: #007f5f;
+}
+
+.center {
+  text-align: center;
+}
+
+.timer {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+  width: 45%;
+}
+
+.memory-game {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.card-flip {
+  width: 100%;
+  height: 100px;
+  perspective: 1000px;
+}
+
+.inner-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.inner-card.flip {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.front {
+  background: #0a9396;
+  color: white;
+}
+
+.back {
+  background: white;
+  transform: rotateY(180deg);
+}
+
+.back img {
+  width: 60px;
+}
+
+.scoreboard {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎯 Class 04: Device Practice</h1>
+
+<div class="card">
+<h3>👥 Classroom / Multiplayer Setup</h3>
+<input type="text" id="player1" placeholder="Player 1 Name">
+<input type="text" id="player2" placeholder="Player 2 Name">
+<br>
+<button onclick="startGame()">▶ Start Game</button>
+</div>
+
+<div class="card">
+<h3>📘 Concept</h3>
+<p>This class helps students revise input and output devices using games and quizzes.</p>
+<h3>🔊 Listen Explanation</h3>
+
+<button onclick="playEnglish()">🇬🇧 English</button>
+<button onclick="playBangla()">🇧🇩 Bangla</button>
+<button onclick="stopAudio()">⛔ Stop</button>
+
+<audio id="englishAudio" src="english.mp3"></audio>
+<audio id="banglaAudio" src="bangla.mp3"></audio>
+</div>
+
+<div class="card">
+<h3>⏱️ Timer-Based Quiz</h3>
+
+<div class="timer" id="timer">Press Start to Begin</div>
+
+<p>Which one is an output device?</p>
+<button onclick="answer(true)">Monitor</button>
+<button onclick="answer(false)">Keyboard</button>
+<div id="quizFeedback"></div>
+
+<button onclick="startTimer()">▶ Start Quiz</button>
+<button onclick="pauseTimer()">⏸ Pause</button>
+<button onclick="resumeTimer()">▶ Resume</button>
+<button onclick="resetTimer()">🔄 Reset</button>
+<button onclick="stopTimer()">⏹ Stop</button>
+</div>
+
+<div class="card">
+<h3>🃏 Memory Card Game (Image + Animation)</h3>
+<p>Match the device images</p>
+
+<div class="scoreboard" id="scoreboard"></div>
+<div class="memory-game" id="game"></div>
+</div>
+
+<div class="card center">
+<button onclick="nextLevel()">➡ Next Level</button>
+</div>
+
+</div>
+
+<!-- Sound Effects -->
+<audio id="startSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+<audio id="stopSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="matchSound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+<script>
+let time = 10;
+let timerInterval = null;
+let isPaused = false;
+const timerEl = document.getElementById('timer');
+
+const startSound = document.getElementById('startSound');
+const stopSound = document.getElementById('stopSound');
+
+function startTimer() {
+  if (timerInterval) return;
+  startSound.play();
+  isPaused = false;
+
+  timerInterval = setInterval(() => {
+    if (!isPaused) {
+      time--;
+      timerEl.innerText = "Time: " + time;
+
+      if (time <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert("⏰ Time's up!");
+      }
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  isPaused = true;
+  timerEl.innerText = "⏸ Paused";
+}
+
+function resumeTimer() {
+  if (timerInterval) {
+    isPaused = false;
+    timerEl.innerText = "Time: " + time;
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  isPaused = false;
+  time = 10;
+  timerEl.innerText = "Reset: " + time;
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  stopSound.play();
+  timerEl.innerText = "⏹ Stopped";
+}
+
+// Quiz
+function answer(correct) {
+  document.getElementById('quizFeedback').innerText = correct ? "✅ Correct" : "❌ Wrong";
+}
+
+// Multiplayer
+let player1Score = 0;
+let player2Score = 0;
+let currentPlayer = 1;
+
+function startGame() {
+  const p1 = document.getElementById('player1').value || "Player 1";
+  const p2 = document.getElementById('player2').value || "Player 2";
+  document.getElementById('scoreboard').innerText = p1 + " vs " + p2;
+}
+
+// Sounds
+const clickSound = document.getElementById('clickSound');
+const matchSound = document.getElementById('matchSound');
+
+// Memory Game
+const devices = [
+  {name: "Keyboard", img: "https://via.placeholder.com/60?text=KB"},
+  {name: "Keyboard", img: "https://via.placeholder.com/60?text=KB"},
+  {name: "Mouse", img: "https://via.placeholder.com/60?text=MS"},
+  {name: "Mouse", img: "https://via.placeholder.com/60?text=MS"},
+  {name: "Monitor", img: "https://via.placeholder.com/60?text=MN"},
+  {name: "Monitor", img: "https://via.placeholder.com/60?text=MN"},
+  {name: "Speaker", img: "https://via.placeholder.com/60?text=SP"},
+  {name: "Speaker", img: "https://via.placeholder.com/60?text=SP"}
+];
+
+let shuffled = devices.sort(() => 0.5 - Math.random());
+const game = document.getElementById('game');
+
+let first = null;
+let second = null;
+let lock = false;
+
+shuffled.forEach(device => {
+  const card = document.createElement('div');
+  card.classList.add('card-flip');
+
+  card.innerHTML = `
+    <div class="inner-card">
+      <div class="front">❓</div>
+      <div class="back"><img src="${device.img}"></div>
+    </div>
+  `;
+
+  const inner = card.querySelector('.inner-card');
+
+  inner.addEventListener('click', () => {
+    if (lock || inner.classList.contains('flip')) return;
+
+    clickSound.play();
+    inner.classList.add('flip');
+
+    if (!first) {
+      first = inner;
+    } else {
+      second = inner;
+      lock = true;
+
+      if (first.querySelector('img').src === second.querySelector('img').src) {
+        matchSound.play();
+
+        if (currentPlayer === 1) player1Score++;
+        else player2Score++;
+
+        updateScoreboard();
+
+        first = null;
+        second = null;
+        lock = false;
+      } else {
+        setTimeout(() => {
+          first.classList.remove('flip');
+          second.classList.remove('flip');
+          first = null;
+          second = null;
+          lock = false;
+          currentPlayer = currentPlayer === 1 ? 2 : 1;
+        }, 800);
+      }
+    }
+  });
+
+  game.appendChild(card);
+});
+
+function updateScoreboard() {
+  const p1 = document.getElementById('player1').value || "Player 1";
+  const p2 = document.getElementById('player2').value || "Player 2";
+
+  document.getElementById('scoreboard').innerText =
+    p1 + ": " + player1Score + " | " + p2 + ": " + player2Score + " | Turn: Player " + currentPlayer;
+}
+
+function nextLevel() {
+  alert("🎉 Class 04 Complete!");
+}
+</script>
+
+ 
+ 

@@ -1,0 +1,355 @@
+  
+<title>Class 07 - Internet Basics</title>
+
+<style>
+body{font-family:Arial;background:#eef7ff;margin:0}
+.container{max-width:900px;margin:auto;padding:20px}
+h1{text-align:center;color:#0a4d68}
+.card{background:#fff;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+button{padding:10px 15px;margin:5px;border:none;border-radius:8px;background:#0a9396;color:#fff;cursor:pointer}
+button:hover{background:#007f5f}
+.center{text-align:center}
+input{padding:10px;width:80%}
+
+.fake-browser{border:2px solid #0a9396;border-radius:10px;padding:10px}
+.url-bar{width:100%;padding:8px}
+.page{margin-top:10px;padding:10px;background:#f1f1f1;min-height:120px}
+
+.search-box{margin-top:10px}
+
+.checklist li{list-style:none;padding:6px}
+.done{color:green;font-weight:bold}
+
+.progress{height:10px;background:#ddd;border-radius:10px;margin-top:10px}
+.progress-bar{height:10px;background:#0a9396;width:0%;border-radius:10px}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Class 07: Internet Basics</h1>
+
+<div class="card" style="padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-family:sans-serif; max-width:800px; margin:auto;">
+
+<h2>Concept: Internet Basics</h2>
+</div>
+<!-- Image -->
+<img src="https://cdn-icons-png.flaticon.com/512/1086/1086741.png" 
+style="width:120px; display:block; margin:10px auto;">
+
+<!-- 1. Internet -->
+<h3>1. Internet কী?</h3>
+
+<p><b>Internet</b> হলো একটি বড় network, যেখানে পৃথিবীর অনেক computer একে অপরের সাথে connected থাকে।</p>
+
+<ul>
+<li>তুমি mobile/computer ব্যবহার করো</li>
+<li>অন্য মানুষও তাদের device ব্যবহার করে</li>
+<li>Internet সবাইকে connect করে</li>
+</ul>
+
+<p> Example: YouTube video দেখার সময় Internet ব্যবহার হয়।</p>
+
+<button onclick="speakText('Internet is a global network connecting computers and devices worldwide.')" 
+style="padding:8px 12px; margin-top:5px; cursor:pointer; border:none; border-radius:6px; background:#007bff; color:white;">
+🔊 Listen Explanation
+</button>
+<div class="card" style="padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); font-family:sans-serif; max-width:800px; margin:auto;">
+<!-- Diagram -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Internet_map_1024.jpg" 
+style="width:100%; max-width:400px; display:block; margin:20px auto; border-radius:10px;">
+</div>
+
+<!-- Analogy -->
+<h3>🧭 সহজ উদাহরণ</h3>
+
+<p>Internet বুঝার সহজ উপায়:</p>
+
+<p>🌐 Internet = রাস্তা (Road)</p>
+<p>🚗 Browser = গাড়ি (Car)</p>
+<p>🏠 Website = বাড়ি (House)</p>
+
+<ul>
+<li>রাস্তা ছাড়া চলা যায় না</li>
+<li>গাড়ি ছাড়া যাওয়া যায় না</li>
+<li>বাড়ি হলো destination</li>
+</ul>
+
+<button onclick="speakText('Internet is like a road, browser is like a car, and website is like a house.')" 
+style="padding:8px 12px; cursor:pointer; border:none; border-radius:6px; background:#28a745; color:white;">
+🔊 Listen Explanation
+</button>
+
+<!-- Website -->
+<h3>🔎 Website কী?</h3>
+
+<p><b>Website</b> হলো Internet-এর একটি page যেখানে information থাকে।</p>
+
+<ul>
+<li>google.com</li>
+<li>youtube.com</li>
+<li>facebook.com</li>
+</ul>
+
+<p><b>Website থেকে তুমি:</b></p>
+<ul>
+<li>✔ পড়তে পারো</li>
+<li>✔ ভিডিও দেখতে পারো</li>
+<li>✔ তথ্য জানতে পারো</li>
+</ul>
+
+<button onclick="speakText('A website is a collection of web pages that contain information and can be accessed using a browser.')" 
+style="padding:8px 12px; cursor:pointer; border:none; border-radius:6px; background:#ff9800; color:white;">
+🔊 Listen Explanation
+</button>
+
+<!-- Summary -->
+<h3>🎯 Summary</h3>
+<p>Internet দিয়ে browser ব্যবহার করে আমরা website access করি এবং information পাই।</p>
+
+<button onclick="speakText('Internet connects devices, browser helps open websites, and websites contain information.')" 
+style="padding:8px 12px; cursor:pointer; border:none; border-radius:6px; background:#6c63ff; color:white;">
+🔊 Listen Full Summary
+</button>
+
+<!-- 2. Browser Simulation -->
+ <!-- Browser -->
+<h3>  Browser কী?</h3>
+
+<p><b>Browser</b> হলো software/app যেটা দিয়ে website open করা হয়।</p>
+
+<ul>
+<li>Google Chrome</li>
+<li>Microsoft Edge</li>
+<li>Firefox</li>
+</ul>
+
+<p>  Browser দিয়ে তুমি website browse করতে পারো।</p>
+
+<button onclick="speakText('A browser is a software used to open and view websites on the internet.')" 
+style="padding:8px 12px; cursor:pointer;">
+🔊 Listen Explanation
+</button>
+
+<div class="card">
+<h3>🌍 Browser Simulation</h3>
+<div class="fake-browser">
+<input type="text" id="url" class="url-bar" placeholder="Enter website (google.com)">
+<button onclick="openSite()">Open</button>
+<div class="page" id="page">Website will appear here</div>
+</div>
+</div>
+
+<!-- 3. Search কীভাবে করতে হয়? -->
+<h3>🔎 Internet-এ Search কীভাবে করতে হয়?</h3>
+
+<p> <b>Search</b> করা মানে হলো Internet থেকে তথ্য খুঁজে বের করা।</p>
+
+<p>উদাহরণ:</p>
+
+<p> ভুল: <b>computer</b></p>
+<p> ভালো: <b>What is computer in simple words</b></p>
+
+<p> ভালোভাবে লিখলে:</p>
+<ul>
+<li>✔ সঠিক তথ্য পাওয়া যায়</li>
+<li>✔ সময় কম লাগে</li>
+</ul>
+<p>Tip: Clear keyword ব্যবহার করলে better result পাওয়া যায়।</p>
+
+<button onclick="speakText('Searching means finding information on the internet. Use clear and specific keywords to get better results.')" 
+style="padding:8px 12px; margin-top:5px; cursor:pointer; border:none; border-radius:6px; background:#17a2b8; color:white;">
+🔊 Listen Explanation
+</button>
+
+<hr>
+
+<!-- Search Simulation -->
+<div class="card" style="margin-top:20px; padding:15px; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.1);">
+
+<h3>🔎 Search Simulation</h3>
+
+<p>নিচে type করে search করার চেষ্টা করো:</p>
+
+<input type="text" id="searchInput" placeholder="e.g. computer, internet, youtube" 
+style="width:100%; padding:10px; margin-top:10px; border-radius:6px; border:1px solid hsl(0, 0%, 4%);">
+<!-- History -->
+<h3>🕘 Search History</h3>
+<ul id="historyList"></ul>
+</div>
+
+
+<div id="searchResult" 
+style="margin-top:15px; padding:15px; background:#f9f9f9; border-radius:6px; min-height:60px;">
+Search result will appear here
+</div>
+<div style="display:flex; gap:5px; margin-top:10px;">
+
+<input type="text" id="searchInput" placeholder="Type here..." 
+onkeyup="showSuggestions()" 
+style="flex:1; padding:10px; border-radius:6px; border:1px solid hsl(0, 0%, 4%);">
+
+<button onclick="voiceSearch()" 
+style="padding:10px; border:none; background:#6c63ff; color:white; border-radius:6px; cursor:pointer;">
+🎤 Voice
+</button>
+<button onclick="search()" 
+style="margin-top:10px; padding:10px 15px; border:none; background:#007bff; color:white; border-radius:6px; cursor:pointer;">
+Search
+</button>
+<!-- History -->
+<h3>🕘 Search History</h3>
+<ul id="historyList"></ul>
+</div>
+
+<!-- 4. Guided Task -->
+<div class="card">
+<h3>🧭 Guided Task</h3>
+<p>1. Open google.com</p>
+<p>2. Search: What is computer?</p>
+</div>
+
+<!-- 5. Click Practice -->
+<div class="card center">
+<h3>🖱 Click Practice</h3>
+<button onclick="action('Open Website')">Open</button>
+<button onclick="action('Search Info')">Search</button>
+<button onclick="action('Refresh Page')">Refresh</button>
+<p id="actionResult"></p>
+</div>
+
+<!-- 7. Checklist -->
+<div class="card">
+<h3>📋 Checklist</h3>
+<ul class="checklist">
+<li id="c1">☐ Open a website</li>
+<li id="c2">☐ Search for information</li>
+<li id="c3">☐ Read content</li>
+<li id="c4">☐ Upload screenshot</li>
+</ul>
+</div>
+
+<!-- 8. Screenshot Upload -->
+<div class="card center">
+<h3>📸 Upload Screenshot</h3>
+<input type="file" id="upload" onchange="previewImage()">
+<br><br>
+<img id="preview" width="200" style="display:none">
+</div>
+
+<!-- 9. Final Mission -->
+<div class="card center">
+<h3>🏆 Final Mission</h3>
+<p>Complete all steps and submit proof</p>
+<button onclick="completeMission()">Complete Mission</button>
+<p id="mission"></p>
+</div>
+
+<!-- 10. Reflection -->
+<div class="card">
+<h3>🧠 Reflection</h3>
+<p>What did you learn today?</p>
+<input type="text" id="reflection">
+<button onclick="saveReflection()">Submit</button>
+<p id="reflectionOutput"></p>
+</div>
+
+</div>
+
+<script>
+ 
+function markDone(id){
+  let el = document.getElementById(id);
+  if(!el.classList.contains('done')){
+    el.innerHTML = '✔ ' + el.innerText;
+    el.classList.add('done');
+    progress += 25;
+    updateProgress();
+  }
+}
+
+// Browser
+function openSite(){
+  let url = document.getElementById('url').value.toLowerCase();
+  if(url.includes('google')){
+    document.getElementById('page').innerHTML = '🔎 Google opened!';
+    markDone('c1');
+  } else {
+    document.getElementById('page').innerHTML = '⚠ Unknown site';
+  }
+}
+
+// Search
+function search(){
+  let query = document.getElementById('searchInput').value.toLowerCase();
+  if(query.includes('computer')){
+    document.getElementById('searchResult').innerHTML = '💻 A computer is a machine that helps us work.';
+    markDone('c2');
+  }
+}
+function updateHistory() {
+    let list = document.getElementById("historyList");
+    list.innerHTML = "";
+
+    history.slice(-5).forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item;
+        list.appendChild(li);
+    });
+}
+
+// Click Practice
+function action(text){
+  document.getElementById('actionResult').innerText = text;
+}
+
+// Upload
+function previewImage(){
+  const file = document.getElementById('upload').files[0];
+  const reader = new FileReader();
+  reader.onload = function(e){
+    document.getElementById('preview').src = e.target.result;
+    document.getElementById('preview').style.display = 'block';
+    markDone('c4');
+  }
+  if(file) reader.readAsDataURL(file);
+}
+
+// Mission
+function completeMission(){
+  markDone('c3');
+  document.getElementById('mission').innerText = '🎉 Mission Completed!';
+}
+
+// Reflection
+function saveReflection(){
+  let text = document.getElementById('reflection').value;
+  document.getElementById('reflectionOutput').innerText = 'You learned: ' + text;
+
+}
+<!-- Voice Script -->
+ 
+function speakText(text) {
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+    window.speechSynthesis.speak(speech);
+}
+function voiceSearch() {
+    let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = "bn-BD"; // Bengali language
+    recognition.interimResults = false;
+
+    recognition.onresult = function(event) {
+        let transcript = event.results[0][0].transcript;
+        document.getElementById("searchInput").value = transcript;
+    };
+
+    recognition.onerror = function() {
+        alert("Voice recognition failed. Try again.");
+    };
+    recognition.start();
+}
+ 
+</script>
